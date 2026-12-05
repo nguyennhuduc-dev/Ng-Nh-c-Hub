@@ -395,7 +395,16 @@ function M._farmStep(combat, teleport)
     local curr = {}
     for _, e in ipairs(list) do curr[e] = true end
     if M._prevAlive then
-        for e in pairs(M._prevAlive) do if not curr[e] then M._killCount = M._killCount + 1 end end
+        for e in pairs(M._prevAlive) do
+            if not curr[e] then
+                local hum = e:FindFirstChildOfClass("Humanoid")
+                -- Only count a mob when its Humanoid actually reached 0 health.
+                -- A despawn/stream-out without a confirmed death must not advance the quest counter.
+                if hum and hum.Health <= 0 then
+                    M._killCount = M._killCount + 1
+                end
+            end
+        end
     end
     M._prevAlive = curr
     if key ~= M._curKey then
