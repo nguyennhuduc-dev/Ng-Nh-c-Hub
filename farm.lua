@@ -112,6 +112,7 @@ M.sea3 = {
     { id = "SubmergedQuest3",    tier = 2, level = 2700, mob = "Grand Devotee",         label = "Grand Devotee (Lv 2700)" },
 }
 M.spawns = {
+    ["Bandit"] = Vector3.new(1167.4, 14.5, 1625.1),
     ["Monkey"] = Vector3.new(-1866.3, 29.9, 21.6),
     ["Gorilla"] = Vector3.new(-1266.6, 14.5, -462.0),
     ["Pirate"] = Vector3.new(-981.0, 30.4, 3966.8),
